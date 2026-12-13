@@ -1,0 +1,8 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+/tmdb-movies/tmdb-movies.csv
+/weratedogs/twitter-archive-enhanced.csv
+/weratedogs/image-predictions.tsv
+/weratedogs/tweet-json
+/weratedogs/twitter_archive_master.csv

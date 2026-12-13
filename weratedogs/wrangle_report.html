@@ -1,0 +1,44 @@
+
+<html>
+<head><title>Wrangle Report</title></head>
+<body style="font-family:Arial, sans-serif; line-height:1.6;">
+<h1>Wrangle Report</h1>
+
+<h2>Overview</h2>
+<p>This report outlines the steps taken to wrangle the WeRateDogs Twitter dataset. The data consisted of three separate files: the Twitter Archive (CSV), Image Predictions (TSV), and Tweet Metadata (JSON). The main objective was to assess, clean, and merge these datasets into a single high-quality DataFrame for analysis.</p>
+
+<h2>Data Sources</h2>
+<ul>
+  <li><strong>Twitter Archive (CSV)</strong>: Included tweet text, dog ratings, names, and dog stage columns.</li>
+  <li><strong>Image Predictions (TSV)</strong>: Neural network predictions of dog breeds from images.</li>
+  <li><strong>Tweet JSON (API JSON)</strong>: Contained tweet metadata such as retweet and favorite counts.</li>
+</ul>
+
+<h2>Assessment Summary</h2>
+<p>Data was assessed both visually and programmatically. Key issues found include:</p>
+<ul>
+  <li>Retweets and replies present in the dataset.</li>
+  <li>Missing values in columns like <code>expanded_urls</code>.</li>
+  <li>Invalid dog names (e.g., 'a', 'an', 'the').</li>
+  <li>Dog stage information spread across four separate columns.</li>
+  <li>Inconsistent or incorrect datatypes (e.g., <code>tweet_id</code> as int).</li>
+  <li>Mismatched or missing tweet metadata in merging.</li>
+</ul>
+
+<h2>Cleaning Process</h2>
+<p>The cleaning phase included the following actions:</p>
+<ul>
+  <li>Filtered only original tweets with valid images using <code>expanded_urls</code>.</li>
+  <li>Dropped unnecessary retweet and reply columns.</li>
+  <li>Standardized invalid dog names to <code>None</code>.</li>
+  <li>Merged dog stage columns into a single <code>dog_stage</code> column.</li>
+  <li>Converted <code>timestamp</code> to datetime object.</li>
+  <li>Standardized <code>tweet_id</code> as a string for merging consistency.</li>
+  <li>Successfully merged the three datasets using <code>tweet_id</code> as the key.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>After cleaning and merging, a master DataFrame was created. This final dataset is complete, consistent, and well-structured, enabling further exploratory data analysis and visualization. All identified quality and tidiness issues were addressed effectively.</p>
+
+</body>
+</html>
